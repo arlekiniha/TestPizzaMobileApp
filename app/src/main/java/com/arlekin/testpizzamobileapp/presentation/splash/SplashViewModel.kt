@@ -3,10 +3,12 @@ package com.arlekin.testpizzamobileapp.presentation.splash
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.arlekin.testpizzamobileapp.domain.repository.PizzaRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@HiltViewModel
 class SplashViewModel @Inject constructor(
     private val repository: PizzaRepository
 ) : ViewModel() {
