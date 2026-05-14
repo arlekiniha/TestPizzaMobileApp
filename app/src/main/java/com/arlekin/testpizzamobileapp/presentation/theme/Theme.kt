@@ -1,6 +1,5 @@
-package com.arlekin.testpizzamobileapp.ui.theme
+package com.arlekin.testpizzamobileapp.presentation.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme

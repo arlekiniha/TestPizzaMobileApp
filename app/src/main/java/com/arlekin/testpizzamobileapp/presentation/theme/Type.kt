@@ -1,4 +1,4 @@
-package com.arlekin.testpizzamobileapp.ui.theme
+package com.arlekin.testpizzamobileapp.presentation.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

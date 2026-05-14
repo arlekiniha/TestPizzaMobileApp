@@ -11,7 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.arlekin.testpizzamobileapp.ui.theme.TESTPizzaMobileAppTheme
+import com.arlekin.testpizzamobileapp.presentation.theme.TESTPizzaMobileAppTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
