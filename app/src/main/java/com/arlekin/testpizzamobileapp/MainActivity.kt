@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.rememberNavController
 import com.arlekin.testpizzamobileapp.presentation.navigation.AppNavHost
-import com.arlekin.testpizzamobileapp.presentation.theme.TESTPizzaMobileAppTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
