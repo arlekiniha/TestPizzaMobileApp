@@ -7,7 +7,7 @@ data class PizzaDto(
     val name: String,
     val description: String,
 
-    @SerializedName("imageURL")
+    @SerializedName("image_url")
     val imageUrl: String,
 
     val variants: List<PizzaVariantDto>,

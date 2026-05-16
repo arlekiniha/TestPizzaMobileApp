@@ -62,6 +62,7 @@ dependencies {
 
     implementation(libs.retrofit)
     implementation(libs.converter.gson)
+    implementation(libs.okhttp.logging.interceptor)
 
     implementation(libs.hilt.android)
     debugImplementation(libs.androidx.ui.tooling)
