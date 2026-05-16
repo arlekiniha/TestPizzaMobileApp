@@ -8,7 +8,6 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -21,6 +20,7 @@ import com.arlekin.testpizzamobileapp.presentation.ui.components.OrderBar
 import com.arlekin.testpizzamobileapp.presentation.ui.components.PizzaBackgroundCircle
 import com.arlekin.testpizzamobileapp.presentation.ui.components.PizzaImage
 import com.arlekin.testpizzamobileapp.presentation.ui.components.RoundIconButton
+import com.arlekin.testpizzamobileapp.presentation.ui.components.SidePizzaImage
 import com.arlekin.testpizzamobileapp.presentation.ui.components.SizeSelector
 
 @Composable
@@ -28,6 +28,15 @@ fun MainScreen(
     viewModel: MainViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsState()
+
+    val currentPizzaIndex = state.pizzas.indexOfFirst { it.id == state.selectedPizzaId }
+    val prevPizza = if (currentPizzaIndex > 0) state.pizzas[currentPizzaIndex - 1]
+    else if (state.pizzas.size > 1) state.pizzas.last()
+    else null
+
+    val nextPizza = if (currentPizzaIndex < state.pizzas.size - 1) state.pizzas[currentPizzaIndex + 1]
+    else if (state.pizzas.size > 1) state.pizzas.first()
+    else null
 
     Box(
         modifier = Modifier
@@ -56,7 +65,37 @@ fun MainScreen(
 
             Spacer(Modifier.height(20.dp))
 
-            PizzaImage(imageUrl = state.selectedPizzaImage)
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(350.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                prevPizza?.let {
+                    SidePizzaImage(
+                        imageUrl = it.image,
+                        modifier = Modifier
+                            .align(Alignment.CenterStart)
+                            .offset(x = (-150).dp),
+                        onClick = { viewModel.selectPizza(it.id) }
+                    )
+                }
+
+                nextPizza?.let {
+                    SidePizzaImage(
+                        imageUrl = it.image,
+                        modifier = Modifier
+                            .align(Alignment.CenterEnd)
+                            .offset(x = 150.dp),
+                        onClick = { viewModel.selectPizza(it.id) }
+                    )
+                }
+
+                PizzaImage(
+                    imageUrl = state.selectedPizzaImage,
+                    size = state.selectedSize
+                )
+            }
 
             Spacer(Modifier.height(40.dp))
 
