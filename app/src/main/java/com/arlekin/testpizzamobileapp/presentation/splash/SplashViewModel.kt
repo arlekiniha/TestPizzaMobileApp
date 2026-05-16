@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import com.arlekin.testpizzamobileapp.domain.repository.PizzaRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -13,30 +15,31 @@ class SplashViewModel @Inject constructor(
     private val repository: PizzaRepository
 ) : ViewModel() {
 
-    var state = SplashState()
-    private set
+    private val _stateFlow = MutableStateFlow(SplashState())
+    val stateFlow = _stateFlow.asStateFlow()
 
     init {
         loadData()
     }
 
-    private fun loadData(){
+    private fun loadData() {
         viewModelScope.launch {
             try {
                 val pizzas = repository.getPizzas()
 
                 delay(1500)
 
-                state = state.copy(
+                _stateFlow.value = SplashState(
                     isLoading = false,
                     pizzas = pizzas
                 )
             } catch (e: Exception) {
-                state = state.copy(
+                _stateFlow.value = SplashState(
                     isLoading = false,
-                    error= e.message ?: "Unknown Error"
+                    error = e.message ?: "Unknown Error"
                 )
             }
         }
     }
 }
+

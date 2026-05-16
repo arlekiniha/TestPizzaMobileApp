@@ -15,7 +15,7 @@ fun SplashScreen(
     viewModel: SplashViewModel,
     onFinished: (pizzas: List<Pizza>) -> Unit
 ) {
-    val state = viewModel.state
+    val state = viewModel.stateFlow.collectAsState().value
 
     val frames = listOf(
         com.arlekin.testpizzamobileapp.R.drawable.splash_0,
@@ -39,8 +39,8 @@ fun SplashScreen(
     }
 
     LaunchedEffect(frameIndex, state.isLoading) {
-        if (frameIndex == frames.lastIndex && !state.isLoading && state.pizzas != null) {
-            onFinished(state.pizzas)
+        if (frameIndex == frames.lastIndex && !state.isLoading) {
+            onFinished(state.pizzas ?: emptyList())
         }
     }
 
@@ -55,4 +55,3 @@ fun SplashScreen(
         )
     }
 }
-

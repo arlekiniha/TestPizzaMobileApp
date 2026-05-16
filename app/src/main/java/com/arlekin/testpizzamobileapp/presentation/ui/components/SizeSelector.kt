@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
@@ -40,17 +41,16 @@ fun SizeSelector(
                     .size(64.dp)
                     .shadow(8.dp, CircleShape)
                     .background(
-                        if (isSelected) Color.Black else Color.White,
-                        CircleShape
+                        if (isSelected) Color.Black else Color.White
                     )
-                    .clickable { onSelect(size) },
+                    .clickable { onSelect(size) }
+                    .clip(CircleShape),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
                     text = size,
                     style = MaterialTheme.typography.headlineSmall.copy(
                         color = if (isSelected) Color.White else Color.Black,
-                        letterSpacing = (-0.02).em
                     )
                 )
             }

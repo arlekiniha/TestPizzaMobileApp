@@ -37,6 +37,7 @@ fun OrderBar(
     onIncrement: () -> Unit,
     onDecrement: () -> Unit,
     onAdd: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Row(
         modifier = Modifier
@@ -139,5 +140,5 @@ fun OrderBar(
 @Preview
 @Composable
 private fun OrderBarPreview() {
-    OrderBar(count = 1, price = 24.50, onIncrement = {}, onDecrement = {}) { }
+    OrderBar(count = 1, price = 24.50, onIncrement = {}, onDecrement = {}, onAdd = {})
 }

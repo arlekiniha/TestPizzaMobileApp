@@ -56,6 +56,7 @@ dependencies {
     implementation(libs.androidx.compose.foundation)
 
     implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.ui.tooling.preview)
 
     implementation(libs.coil.compose)
 
@@ -63,6 +64,7 @@ dependencies {
     implementation(libs.converter.gson)
 
     implementation(libs.hilt.android)
+    debugImplementation(libs.androidx.ui.tooling)
     kapt(libs.hilt.compiler)
     implementation(libs.androidx.hilt.navigation.compose)
 

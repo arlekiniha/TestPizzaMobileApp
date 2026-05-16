@@ -6,9 +6,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.arlekin.testpizzamobileapp.domain.model.Pizza
-import com.arlekin.testpizzamobileapp.presentation.catalogue.CatalogueScreen
 import com.arlekin.testpizzamobileapp.presentation.splash.SplashScreen
 import com.arlekin.testpizzamobileapp.presentation.splash.SplashViewModel
+import com.arlekin.testpizzamobileapp.presentation.ui.screens.MainScreen
 
 @Composable
 fun AppNavHost(
@@ -24,27 +24,16 @@ fun AppNavHost(
 
             SplashScreen(
                 viewModel = viewModel,
-                onFinished = { pizzas ->
-                    navController.currentBackStackEntry
-                        ?.savedStateHandle
-                        ?.set("pizzas", pizzas)
-
-                    navController.navigate("catalogue") {
+                onFinished = {
+                    navController.navigate("main") {
                         popUpTo("splash") { inclusive = true }
                     }
                 }
             )
         }
 
-        composable("catalogue") {
-            val pizzas =
-                navController.previousBackStackEntry
-                    ?.savedStateHandle
-                    ?.get<List<Pizza>>("pizzas")
-
-            if (pizzas != null) {
-                CatalogueScreen(pizzas)
-            }
+        composable("main") {
+            MainScreen()
         }
     }
 }
