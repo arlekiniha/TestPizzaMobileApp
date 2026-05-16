@@ -6,8 +6,10 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.background
 import androidx.compose.ui.unit.dp
 import com.arlekin.testpizzamobileapp.domain.model.Pizza
+import com.arlekin.testpizzamobileapp.presentation.ui.theme.Highlight
 import kotlinx.coroutines.delay
 
 @Composable
@@ -45,7 +47,8 @@ fun SplashScreen(
     }
 
     Box(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
         Image(
