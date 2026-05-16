@@ -10,6 +10,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -22,12 +25,14 @@ import com.arlekin.testpizzamobileapp.presentation.ui.components.PizzaImage
 import com.arlekin.testpizzamobileapp.presentation.ui.components.RoundIconButton
 import com.arlekin.testpizzamobileapp.presentation.ui.components.SidePizzaImage
 import com.arlekin.testpizzamobileapp.presentation.ui.components.SizeSelector
+import com.arlekin.testpizzamobileapp.presentation.ui.components.ZoomablePizzaImage
 
 @Composable
 fun MainScreen(
     viewModel: MainViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsState()
+    var isZoomed by remember { mutableStateOf(false) }
 
     val currentPizzaIndex = state.pizzas.indexOfFirst { it.id == state.selectedPizzaId }
     val prevPizza = if (currentPizzaIndex > 0) state.pizzas[currentPizzaIndex - 1]
@@ -93,7 +98,8 @@ fun MainScreen(
 
                 PizzaImage(
                     imageUrl = state.selectedPizzaImage,
-                    size = state.selectedSize
+                    size = state.selectedSize,
+                    onZoomClick = { isZoomed = true }
                 )
             }
 
@@ -141,6 +147,13 @@ fun MainScreen(
                 onDecrement = { viewModel.decreaseAmount() },
                 onAdd = {},
                 modifier = Modifier.padding(bottom = 12.dp)
+            )
+        }
+
+        if (isZoomed) {
+            ZoomablePizzaImage(
+                imageUrl = state.selectedPizzaImage,
+                onDismiss = { isZoomed = false }
             )
         }
     }

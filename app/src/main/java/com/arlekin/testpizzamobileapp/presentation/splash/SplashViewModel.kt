@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.arlekin.testpizzamobileapp.domain.repository.PizzaRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -26,8 +25,6 @@ class SplashViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 val pizzas = repository.getPizzas()
-
-                delay(1500)
 
                 _stateFlow.value = SplashState(
                     isLoading = false,
