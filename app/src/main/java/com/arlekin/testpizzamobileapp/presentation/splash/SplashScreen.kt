@@ -15,7 +15,7 @@ import kotlinx.coroutines.delay
 @Composable
 fun SplashScreen(
     viewModel: SplashViewModel,
-    onFinished: (pizzas: List<Pizza>) -> Unit
+    onFinished: () -> Unit
 ) {
     val state = viewModel.stateFlow.collectAsState().value
 
@@ -32,6 +32,7 @@ fun SplashScreen(
     )
 
     var frameIndex by remember { mutableStateOf(0) }
+    val isAnimationFinished = frameIndex == frames.lastIndex
 
     LaunchedEffect(Unit) {
         while (frameIndex < frames.lastIndex) {
@@ -41,8 +42,8 @@ fun SplashScreen(
     }
 
     LaunchedEffect(frameIndex, state.isLoading) {
-        if (frameIndex == frames.lastIndex && !state.isLoading) {
-            onFinished(state.pizzas ?: emptyList())
+        if (isAnimationFinished && !state.isLoading) {
+            onFinished()
         }
     }
 

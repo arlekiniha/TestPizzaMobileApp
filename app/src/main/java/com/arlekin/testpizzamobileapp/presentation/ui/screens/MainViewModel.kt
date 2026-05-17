@@ -61,7 +61,7 @@ class MainViewModel @Inject constructor(
                                 }
                             )
                         },
-                        selectedPizzaId = firstPizza?.id ?: "",
+                        selectedPizzaId = firstPizza?.id,
                         selectedPizzaName = firstPizza?.name ?: "",
                         selectedPizzaDescription = firstPizza?.description ?: "",
                         selectedPizzaImage = firstPizza?.imageUrl ?: "",
@@ -139,7 +139,7 @@ data class PizzaScreenState(
     val selectedSize: PizzaSize,
     val totalPrice: String,
     val pizzaQuantity: Int,
-    val selectedPizzaId: String,
+    val selectedPizzaId: String?,
     val selectedPizzaName: String = "",
     val selectedPizzaDescription: String = "",
     val selectedPizzaImage: String = "",

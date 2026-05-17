@@ -4,6 +4,7 @@ import com.arlekin.testpizzamobileapp.data.mappers.toDomain
 import com.arlekin.testpizzamobileapp.data.remote.PizzaApi
 import com.arlekin.testpizzamobileapp.domain.model.Pizza
 import com.arlekin.testpizzamobileapp.domain.repository.PizzaRepository
+import kotlinx.coroutines.sync.Mutex
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -14,12 +15,22 @@ class PizzaRepositoryImpl @Inject constructor(
 
     private var cachedPizzas: List<Pizza>? = null
 
-    override suspend fun getPizzas(): List<Pizza> {
-        return cachedPizzas ?: run {
-            val response = api.getPizzas()
-            val pizzas = response.pizzas.map { it.toDomain() }
-            cachedPizzas = pizzas
-            pizzas
+    override suspend fun getPizzas(skipCache: Boolean): List<Pizza> {
+        return if (skipCache.not()) {
+            cachedPizzas ?: retrievePizzas()
+        } else {
+            retrievePizzas()
+        }
+    }
+
+    override suspend fun fetchPizzas() {
+        retrievePizzas()
+    }
+
+    private suspend fun retrievePizzas(): List<Pizza> {
+        val response = api.getPizzas()
+        return response.pizzas.map { it.toDomain() }.also {
+            cachedPizzas = it
         }
     }
 }

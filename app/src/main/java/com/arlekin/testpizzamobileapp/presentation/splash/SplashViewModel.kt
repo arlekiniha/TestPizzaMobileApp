@@ -4,8 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.arlekin.testpizzamobileapp.domain.repository.PizzaRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -24,11 +26,10 @@ class SplashViewModel @Inject constructor(
     private fun loadData() {
         viewModelScope.launch {
             try {
-                val pizzas = repository.getPizzas()
+                repository.fetchPizzas()
 
                 _stateFlow.value = SplashState(
                     isLoading = false,
-                    pizzas = pizzas
                 )
             } catch (e: Exception) {
                 _stateFlow.value = SplashState(
