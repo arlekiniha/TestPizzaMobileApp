@@ -37,6 +37,7 @@ A modern, high-performance pizza ordering application built with **Jetpack Compo
 
 ## 📂 Project Structure
 
+```text
 com.arlekin.testpizzamobileapp
 ├── data
 │   ├── mappers         # Data to Domain mapping logic
@@ -53,13 +54,14 @@ com.arlekin.testpizzamobileapp
         ├── components  # Reusable UI elements (PizzaImage, SizeSelector, etc.)
         ├── screens     # Main catalog screen logic
         └── theme       # Colors, Typography, and Shapes
-
----
+```
 
 ## ⚙️ Setup
 
 1. **Clone the repository**:
+   ```bash
    git clone https://github.com/your-username/TESTPizzaMobileApp.git
+   ```
    
 2. **Open in Android Studio**:
    Use **Android Studio Ladybug** or newer.
